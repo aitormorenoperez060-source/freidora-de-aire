@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CocinaEnMinutos - Recetas con Freidora de Aire</title>
+<meta name="description" content="Las mejores recetas para freidora de aire. Crujientes, rápidas y saludables. Descubre cómo cocinar en minutos con tu air fryer.">
+<meta name="keywords" content="recetas freidora de aire, air fryer recetas, recetas airfryer, cocina rápida, recetas saludables">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+<!-- PEGA AQUÍ TU CÓDIGO DE GOOGLE ADSENSE cuando te lo aprueben -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXX" crossorigin="anonymous"></script> -->
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --naranja: #E8500A;
+    --naranja-claro: #FF7A3D;
+    --crema: #FDF6EE;
+    --marron: #2C1A0E;
+    --gris: #6B6B6B;
+    --blanco: #FFFFFF;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--crema);
+    color: var(--marron);
+    line-height: 1.7;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--marron);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--blanco);
+    text-decoration: none;
+  }
+  .logo span { color: var(--naranja-claro); }
+  nav a {
+    color: #ccc;
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav a:hover { color: var(--naranja-claro); }
+
+  /* HERO */
+  .hero {
+    background: var(--marron);
+    color: var(--blanco);
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50px; left: -50px; right: -50px; bottom: -50px;
+    background: radial-gradient(ellipse at 60% 40%, rgba(232,80,10,0.25) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    position: relative;
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--naranja-claro);
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: #ccc;
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+    position: relative;
+  }
+  .btn-hero {
+    display: inline-block;
+    background: var(--naranja);
+    color: var(--blanco);
+    padding: 0.85rem 2.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.03em;
+    transition: background 0.2s, transform 0.2s;
+    position: relative;
+  }
+  .btn-hero:hover { background: var(--naranja-claro); transform: translateY(-2px); }
+
+  /* CATEGORÍAS */
+  .categorias {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 1.5rem;
+    flex-wrap: wrap;
+    background: var(--blanco);
+    border-bottom: 1px solid #eee;
+  }
+  .cat-btn {
+    padding: 0.5rem 1.3rem;
+    border: 1.5px solid var(--naranja);
+    border-radius: 50px;
+    color: var(--naranja);
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: transparent;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .cat-btn:hover, .cat-btn.activo {
+    background: var(--naranja);
+    color: var(--blanco);
+  }
+
+  /* SECCIÓN RECETAS */
+  .seccion {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+  .seccion-titulo {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+  }
+  .seccion-titulo::after {
+    content: '';
+    display: block;
+    height: 3px;
+    width: 60px;
+    background: var(--naranja);
+    margin-top: 8px;
+  }
+
+  /* GRID RECETAS */
+  .grid-recetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+  .card {
+    background: var(--blanco);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+  .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #f0e8de;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 4rem;
+  }
+  .card-body { padding: 1.2rem 1.4rem 1.5rem; }
+  .card-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.78rem;
+    color: var(--gris);
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .tag-tiempo { color: var(--naranja); font-weight: 700; }
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+  .card p { font-size: 0.92rem; color: var(--gris); line-height: 1.6; margin-bottom: 1rem; }
+  .btn-receta {
+    display: inline-block;
+    color: var(--naranja);
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+  }
+  .btn-receta::after { content: ' →'; }
+  .btn-receta:hover { color: var(--marron); }
+
+  /* RECETA DESTACADA */
+  .destacada {
+    background: var(--blanco);
+    border-radius: 20px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.09);
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 680px) { .destacada { grid-template-columns: 1fr; } }
+  .destacada-img {
+    background: #f5ece0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7rem;
+    min-height: 280px;
+  }
+  .destacada-body {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--naranja);
+    color: var(--blanco);
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1rem;
+    width: fit-content;
+  }
+  .destacada-body h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+  }
+  .destacada-body p { color: var(--gris); margin-bottom: 1.5rem; }
+  .info-fila {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .info-item { font-size: 0.85rem; color: var(--gris); }
+  .info-item strong { display: block; font-size: 1rem; color: var(--marron); }
+
+  /* AD PLACEHOLDER */
+  .ad-placeholder {
+    background: #f5f5f5;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: center;
+    color: #aaa;
+    font-size: 0.85rem;
+    margin: 2rem 0;
+  }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .tip-card {
+    background: var(--blanco);
+    border-radius: 14px;
+    padding: 1.5rem;
+    border-left: 4px solid var(--naranja);
+  }
+  .tip-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+  }
+  .tip-card p { font-size: 0.9rem; color: var(--gris); }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: var(--marron);
+    color: var(--blanco);
+    text-align: center;
+    padding: 4rem 2rem;
+    margin-top: 2rem;
+  }
+  .newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 0.7rem;
+  }
+  .newsletter p { color: #ccc; margin-bottom: 1.8rem; font-weight: 300; }
+  .newsletter-form {
+    display: flex;
+    gap: 0.7rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .newsletter-form input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.8rem 1.2rem;
+    border-radius: 50px;
+    border: none;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .newsletter-form button {
+    background: var(--naranja);
+    color: var(--blanco);
+    border: none;
+    padding: 0.8rem 1.8rem;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+  }
+  .newsletter-form button:hover { background: var(--naranja-claro); }
+
+  /* FOOTER */
+  footer {
+    background: #1a0f08;
+    color: #888;
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+  footer a { color: var(--naranja-claro); text-decoration: none; margin: 0 0.5rem; }
+  footer a:hover { text-decoration: underline; }
+  footer p { margin-top: 0.5rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">Cocina<span>EnMinutos</span></a>
+  <nav>
+    <a href="#recetas">Recetas</a>
+    <a href="#tips">Consejos</a>
+    <a href="sobre-nosotros.html">Sobre mí</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>Recetas <em>crujientes</em><br>en minutos</h1>
+  <p>Todo lo que necesitas saber para sacarle el máximo partido a tu freidora de aire. Rápido, sano y delicioso.</p>
+  <a href="#recetas" class="btn-hero">Ver recetas</a>
+</section>
+
+<!-- CATEGORÍAS -->
+<div class="categorias">
+  <button class="cat-btn activo">Todas</button>
+  <button class="cat-btn">Pollo</button>
+  <button class="cat-btn">Verduras</button>
+  <button class="cat-btn">Patatas</button>
+  <button class="cat-btn">Pescado</button>
+  <button class="cat-btn">Postres</button>
+  <button class="cat-btn">Aperitivos</button>
+</div>
+
+<div class="seccion">
+
+  <!-- RECETA DESTACADA -->
+  <div class="destacada">
+    <div class="destacada-img">🍗</div>
+    <div class="destacada-body">
+      <span class="badge">⭐ Receta del día</span>
+      <h2>Alitas de pollo crujientes con miel y mostaza</h2>
+      <p>Las alitas más crujientes que hayas probado, sin un solo litro de aceite. El truco está en la temperatura perfecta y en el marinado de la noche anterior.</p>
+      <div class="info-fila">
+        <div class="info-item"><strong>22 min</strong>Tiempo total</div>
+        <div class="info-item"><strong>200°C</strong>Temperatura</div>
+        <div class="info-item"><strong>4 personas</strong>Raciones</div>
+      </div>
+      <a href="alitas-pollo-miel-mostaza.html" class="btn-receta">Ver receta completa</a>
+    </div>
+  </div>
+
+  <!-- AD PLACEHOLDER -->
+  <div class="ad-placeholder">
+    📢 Espacio publicitario — Google AdSense irá aquí
+  </div>
+
+  <!-- GRID RECETAS -->
+  <h2 class="seccion-titulo" id="recetas">Últimas recetas</h2>
+  <div class="grid-recetas">
+
+    <div class="card">
+      <div class="card-img">🥔</div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="tag-tiempo">⏱ 15 min</span>
+          <span>Patatas</span>
+        </div>
+        <h3>Patatas gajo crujientes con especias</h3>
+        <p>Las patatas de cualquier restaurante americano, hechas en casa sin freír. Perfectas como guarnición o snack.</p>
+        <a href="patatas-gajo.html" class="btn-receta">Ver receta</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">🐟</div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="tag-tiempo">⏱ 12 min</span>
+          <span>Pescado</span>
+        </div>
+        <h3>Filetes de merluza rebozados sin aceite</h3>
+        <p>El clásico rebozado de merluza, crujiente por fuera y jugoso por dentro. Con la freidora de aire queda perfecto.</p>
+        <a href="merluza-rebozada.html" class="btn-receta">Ver receta</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">🥦</div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="tag-tiempo">⏱ 10 min</span>
+          <span>Verduras</span>
+        </div>
+        <h3>Brócoli crujiente con ajo y limón</h3>
+        <p>Convierte el brócoli en algo irresistible. Dorado, con un toque de ajo y limón que engancha desde el primer bocado.</p>
+        <a href="brocoli-crujiente.html" class="btn-receta">Ver receta</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">🍩</div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="tag-tiempo">⏱ 18 min</span>
+          <span>Postres</span>
+        </div>
+        <h3>Donuts esponjosos en freidora de aire</h3>
+        <p>Sí, se pueden hacer donuts en la air fryer. Sin aceite hirviendo y con una textura increíblemente suave por dentro.</p>
+        <a href="donuts-airfryer.html" class="btn-receta">Ver receta</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">🧀</div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="tag-tiempo">⏱ 8 min</span>
+          <span>Aperitivos</span>
+        </div>
+        <h3>Palitos de mozzarella con salsa marinara</h3>
+        <p>El aperitivo favorito de la familia listo en menos de 10 minutos. Con queso fundido y crujiente por fuera.</p>
+        <a href="palitos-mozzarella.html" class="btn-receta">Ver receta</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-img">🌽</div>
+      <div class="card-body">
+        <div class="card-meta">
+          <span class="tag-tiempo">⏱ 14 min</span>
+          <span>Verduras</span>
+        </div>
+        <h3>Mazorcas de maíz con mantequilla y pimentón</h3>
+        <p>Una forma diferente de preparar el maíz. La freidora lo dora a la perfección y la mantequilla especiada hace el resto.</p>
+        <a href="mazorcas-maiz.html" class="btn-receta">Ver receta</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- AD PLACEHOLDER -->
+  <div class="ad-placeholder" style="margin-top:3rem;">
+    📢 Espacio publicitario — Google AdSense irá aquí
+  </div>
+
+  <!-- TIPS -->
+  <h2 class="seccion-titulo" id="tips" style="margin-top:1rem;">Consejos esenciales</h2>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <h4>No sobrecargues la cesta</h4>
+      <p>Deja espacio entre los alimentos para que el aire caliente circule bien. Si hay demasiada comida, no quedará crujiente.</p>
+    </div>
+    <div class="tip-card">
+      <h4>Precalienta siempre</h4>
+      <p>3-5 minutos de precalentado marcan la diferencia. Los alimentos se cocinan de manera uniforme desde el primer momento.</p>
+    </div>
+    <div class="tip-card">
+      <h4>Voltea a mitad del tiempo</h4>
+      <p>Para lograr un dorado perfecto en ambas caras, dale la vuelta a tus alimentos a la mitad del tiempo de cocción.</p>
+    </div>
+    <div class="tip-card">
+      <h4>Un poco de aceite en spray</h4>
+      <p>Para alimentos que no tienen grasa propia, un ligero spray de aceite de oliva garantiza ese dorado que tanto gusta.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <h2>Recetas cada semana en tu correo</h2>
+  <p>Únete a miles de personas que ya cocinan mejor con su freidora de aire</p>
+  <div class="newsletter-form">
+    <input type="email" placeholder="Tu correo electrónico">
+    <button type="button">Suscribirme</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="aviso-legal.html">Aviso legal</a>
+  <a href="politica-privacidad.html">Política de privacidad</a>
+  <a href="contacto.html">Contacto</a>
+  <p style="margin-top:1rem;">© 2025 CocinaEnMinutos · Todos los derechos reservados</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('activo'));
+      btn.classList.add('activo');
+    });
+  });
+</script>
+
+</body>
+</html>
